@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Endosmile Entertainment  Booking - Online</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d17; /* Very dark background */
+        }
+        .logo{
+            text-align: center !important;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Booking Card Container -->
+    <div class="w-full max-w-lg bg-gray-900 shadow-2xl rounded-xl p-6 md:p-10 border border-purple-700/50">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+             <img class="logo" src="/img/download.png" alt="" width="80"> 
+            <h1 class="text-4xl font-extrabold text-white tracking-tight mb-2">DJ Endosmile</h1>
+            <h2 class="text-xl font-semibold text-purple-400">Premium Entertainment Booking</h2>
+            <p class="mt-2 text-gray-400">Secure your date for an unforgettable event.</p>
+        </header>
+
+        <!-- Booking Form -->
+        <form id="booking-form" class="space-y-6">
+
+            <!-- Client Name -->
+            <div>
+                <label for="client-name" class="block text-sm font-medium text-gray-300 mb-1">Your Name</label>
+                <input type="text" id="client-name" name="client-name" required
+                       class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:ring-purple-500 focus:border-purple-500 transition duration-150"
+                       placeholder="e.g., Jane Doe">
+            </div>
+
+            <!-- Contact Details -->
+            <div>
+                <label for="contact-details" class="block text-sm font-medium text-gray-300 mb-1">Contact Details (Phone or Email)</label>
+                <input type="text" id="contact-details" name="contact-details" required
+                       class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:ring-purple-500 focus:border-purple-500 transition duration-150"
+                       placeholder="e.g., +234 80... or email@example.com">
+            </div>
+
+            <!-- Event Type -->
+            <div>
+                <label for="event-type" class="block text-sm font-medium text-gray-300 mb-1">Type of Event</label>
+                <select id="event-type" name="event-type" required
+                        class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white appearance-none focus:ring-purple-500 focus:border-purple-500 transition duration-150">
+                    <option value="">-- Select Event Type --</option>
+                    <option value="Wedding">Wedding / Reception</option>
+                    <option value="Birthday">Birthday Party</option>
+                    <option value="Corporate">Corporate Event / Gala</option>
+                    <option value="Other">Other Celebration/Event</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4">
+                <!-- Event Date -->
+                <div class="w-full md:w-1/2">
+                    <label for="event-date" class="block text-sm font-medium text-gray-300 mb-1">Event Date</label>
+                    <input type="date" id="event-date" name="event-date" required
+                           class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:ring-purple-500 focus:border-purple-500 transition duration-150">
+                </div>
+
+                <!-- Event Time -->
+                <div class="w-full md:w-1/2">
+                    <label for="event-time" class="block text-sm font-medium text-gray-300 mb-1">Start Time</label>
+                    <input type="time" id="event-time" name="event-time" required
+                           class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:ring-purple-500 focus:border-purple-500 transition duration-150">
+                </div>
+            </div>
+
+            <!-- Custom Message/Note -->
+            <div>
+                <label for="notes" class="block text-sm font-medium text-gray-300 mb-1">Additional Notes (Optional)</label>
+                <textarea id="notes" name="notes" rows="3"
+                          class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:ring-purple-500 focus:border-purple-500 transition duration-150"
+                          placeholder="Tell us about your expected audience, venue, and vibe."></textarea>
+            </div>
+
+
+            <!-- Submit Button -->
+            <button type="submit"
+                    id="submit-button"
+                    class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-bold text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-4 focus:ring-purple-500 focus:ring-opacity-50 transition duration-300 transform hover:scale-[1.01]">
+                Book Now & Send Request
+            </button>
+        </form>
+
+        <!-- Message Box (Instead of alert/confirm) -->
+        <div id="message-box" class="mt-6 p-4 rounded-lg hidden" role="alert">
+            <p id="message-text" class="text-sm font-medium"></p>
+            <p class="text-xs mt-1 text-gray-300">
+                (If the WhatsApp message didn't open, please check your pop-up blocker or use the details provided to contact us directly.)
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            // e.preventDefault();
+
+            // 1. Get Form Values
+            const clientName = document.getElementById('client-name').value.trim();
+            const contactDetails = document.getElementById('contact-details').value.trim();
+            const eventType = document.getElementById('event-type').value;
+            const eventDate = document.getElementById('event-date').value;
+            const eventTime = document.getElementById('event-time').value;
+            const notes = document.getElementById('notes').value.trim() || 'No additional notes provided.';
+
+            // 2. Admin WhatsApp Number
+            // !!! IMPORTANT: REPLACE THIS NUMBER WITH YOUR ACTUAL WHATSAPP NUMBER !!!
+            const adminPhoneNumber = '2348119706518'; // Example: Use '23480...' (Country code + number, no '+' or spaces)
+
+            // 3. Simple Validation
+            if (!clientName || !contactDetails || !eventType || !eventDate || !eventTime) {
+                showMessage('Please fill in all required fields.', 'bg-red-900/50 text-red-300');
+                return;
+            }
+
+            // 4. Construct the Booking Message
+            const message = `*NEW BOOKING REQUEST - DJ Endosmile*\n\n` +
+                            `*Client Name:* ${clientName}\n` +
+                            `*Contact Details:* ${contactDetails}\n` +
+                            `*Event Type:* ${eventType}\n` +
+                            `*Date:* ${eventDate}\n` +
+                            `*Time:* ${eventTime}\n` +
+                            `*Notes:* ${notes}\n\n` +
+                            `Please reply to confirm availability and discuss pricing.`;
+
+            // 5. Encode the message for the URL
+            const encodedMessage = encodeURIComponent(message);
+
+            // 6. Construct the WhatsApp URL
+            const whatsappUrl = `https://wa.me/${adminPhoneNumber}?text=${encodedMessage}`;
+
+            // 7. Open WhatsApp Link
+            // It's safer to open in a new tab to maintain the current page state.
+            window.open(whatsappUrl, '_blank');
+
+            // 8. Show Success Message and Clear Form
+            showMessage('Booking request sent! You will be redirected to WhatsApp to confirm the message.', 'bg-green-900/50 text-green-300');
+            document.getElementById('booking-form').reset();
+        });
+
+        function showMessage(text, classes) {
+            const msgBox = document.getElementById('message-box');
+            const msgText = document.getElementById('message-text');
+
+            // Reset classes
+            msgBox.className = 'mt-6 p-4 rounded-lg';
+            
+            // Apply new classes
+            msgBox.classList.add(...classes.split(' '));
+            
+            msgText.textContent = text;
+            msgBox.classList.remove('hidden');
+
+            // Hide the message after 8 seconds
+            setTimeout(() => {
+                msgBox.classList.add('hidden');
+            }, 8000);
+        }
+    </script>
+</body>
+</html>
+
